@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects : ABID Usman</title>
+<meta name="description" content="Three personal projects: a pocket music player, a rigid-body simulator and the cooling of a GPU with microchannels.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="projects.html" aria-current="page">Projects</a>
+    <a href="labs.html">Lab work</a>
+    <a href="cv.pdf">CV (PDF)</a>
+  </nav>
+  <p class="nom">ABID Usman</p>
+  <p class="role">Mechanical engineering student, Polytech Orléans</p>
+</header>
+
+<main>
+<h1>Projects</h1>
+<p>Three personal projects, done outside my courses.</p>
+
+<article id="PMP">
+  <h2>Pocket Music Player</h2>
+  <p class="date">2026, in progress, PrePoMax</p>
+
+  <figure>
+    <img src="PMP_RENDER.png" width="1456" height="988" alt="3D rendering of the prototype.">
+    <figcaption>3D rendering of the prototype. Hasn't been built we are facing unexpected delays.</figcaption>
+  </figure>
+
+  <div class="deux">
+    <div>
+      <h3>Context</h3>
+      <p>The goal is to make a pocket music player with as few distractions as possible: a small non-touch screen, a large wheel, and nothing to do but listen. I am designing it outside my courses as a complete product, with a printed case (110 × 45 × 14&nbsp;mm), a circuit board and embedded software. The electronic part is almost done, but facing delays with the housing structural durability. I am currently working on the housing. Project started on end of July 2026, about 1.5 month of delay as of December. Next projected completion : End of January 2027.</p>
+    </div>
+    <div>
+      <h3>Objective</h3>
+      <p>Check the most heavily loaded part before printing it. The wheel sits on a stiff PETG cross, held by two thin blades (2.5&nbsp;mm wide, 1.2&nbsp;mm thick). When the wheel is pressed, the blades bend, then push it back. They must be soft enough for the thumb, without breaking.</p>
+    </div>
+    <figure>
+      <img src="PMP_EXPLODED.png" width="1541" height="1070" alt="Exploded view of the player: screen, battery, case, circuit board, wheel, and the suspension under the wheel.">
+      <figcaption>Exploded view. The suspension is the dark grey part under the orange wheel.</figcaption>
+    </figure>
+    <figure>
+      <img src="PMP_STRESS.png" width="1639" height="1138" alt="Von Mises stress in the suspension, from PrePoMax. The two blades carry most of the stress, with a maximum of 22.26 MPa where a blade meets the cross.">
+      <figcaption>Von Mises stress in the suspension, linear calculation in PrePoMax. Maximum: 22.3&nbsp;MPa, where a blade meets the cross.</figcaption>
+    </figure>
+    <div>
+      <h3>Tasks</h3>
+      <p>I set the requirements and made the main design choices: every connector on the short side, a 3.5&nbsp;mm headphone jack, and a switch that locks the controls in a pocket. I then calculated the suspension in PrePoMax, with its four corners fixed, 4.6&nbsp;N on the bearing seat and typical values for printed PETG (E&nbsp;=&nbsp;1,800&nbsp;MPa, strength estimated at 39&nbsp;MPa). I ran it twice: as a linear calculation, then with large displacements.</p>
+    </div>
+    <div>
+      <h3>Results</h3>
+      <p>The stress peaks at 22.3&nbsp;MPa, at the fillet between a blade and the cross, which gives a safety factor of 1.75. The linear calculation overestimates the largest displacement by 12% (1.02&nbsp;mm, against 0.91&nbsp;mm with large displacements), but finds the same stress. I will be using a Bambu Lab A1 (which is an open bed printer), if the printed layers are not fused properly (effectively becoming even more anisotropic than it already is), the FEA results and real behaviour will be very different, so a calculation is not enough: the next step is to print the part, load it with 470&nbsp;g and compare the measured deflection with the model. After that I also need to conduct fatigue analysis as it will be one of the most used piece in the build.</p>
+    </div>
+  </div>
+</article>
+
+<article id="rigid-body">
+  <h2>6-DOF Rigid Multibody Dynamics Simulator</h2>
+  <p class="date">May – August 2026, Python and NumPy</p>
+
+  <figure>
+    <img src="VISU.png" width="1800" height="870" alt="Rotation speed about the three axes of a freely spinning body over 20 seconds. The speed about the intermediate axis switches between +3 and −3 rad/s every six seconds or so.">
+    <figcaption>A body spinning freely, with I = diag(1, 2, 3): its rotation about the intermediate axis reverses again and again. This is the Dzhanibekov effect.</figcaption>
+  </figure>
+
+  <div class="deux">
+    <div>
+      <h3>Context</h3>
+      <p>A personal project to prepare for an internship in aerospace simulation. I wanted to build the whole chain myself: physical model, time integration, mechanical joints and tests.</p>
+    </div>
+    <div>
+      <h3>Objective</h3>
+      <p>Simulate a rigid body moving and rotating freely in space, then hold it with realistic joints (ball, pin and slider) that stay numerically stable. I also wanted to compare two ways of modelling a joint: Lagrange multipliers and the penalty method.</p>
+    </div>
+    <div>
+      <h3>Tasks</h3>
+      <p>I wrote the Newton–Euler equations, with a quaternion for the orientation, and a fourth-order Runge–Kutta integrator that I first checked on its own against an exact solution. The ball and pin joints use Lagrange multipliers with Baumgarte stabilization; the slider uses the penalty method. An event sequencer can switch a joint on during a run. Automated tests check energy and momentum, and compare each run with reference results.</p>
+    </div>
+    <div>
+      <h3>Results</h3>
+      <p>The integrator stays within 10<sup>−6</sup> of the exact solution. Drift stays below 1% for the ball and pin joints (over 5 s) and for the energy in free rotation (over 10 s). The main lesson is about limits: Lagrange multipliers are more precise, but they fail on a perfectly aligned slider and can diverge when a joint is switched on in motion. The penalty method is less precise but stays stable in both cases.</p>
+    </div>
+  </div>
+</article>
+
+<article id="gpu">
+  <h2>GPU Chip Cooling via Microchannels</h2>
+  <p class="date">July – August 2025, Python, FEniCSx and XGBoost</p>
+
+  <figure>
+    <img src="CHAN_TEMP.png" width="1800" height="870" alt="Computed temperature in a channel 20 mm long and 300 µm high. The heat stays in a thin layer along the bottom wall, which passes 85 °C near the outlet.">
+    <figcaption>Computed temperature in a single channel heated from below. Near the outlet, the wall passes the 85&nbsp;°C limit. The banner of this site is a close-up of the heated wall.</figcaption>
+  </figure>
+
+  <div class="deux">
+    <div>
+      <h3>Context</h3>
+      <p>A data-centre GPU such as the H100 releases 700&nbsp;W over about 800&nbsp;mm², or roughly 875&nbsp;kW/m². A classic finned heat sink cannot remove that much.</p>
+    </div>
+    <div>
+      <h3>Objective</h3>
+      <p>Design a liquid cooling system with microchannels that keeps the wall below 85&nbsp;°C while the flow stays laminar (Re&nbsp;&lt;&nbsp;2000), the range where my model is valid.</p>
+    </div>
+    <div>
+      <h3>Tasks</h3>
+      <p>I wrote a 2D thermal solver in Python (finite differences) and checked its velocity profile against the exact solution. I then varied the channel height, the pressure drop and the number of channels, and kept the 79 runs that stayed laminar. I used FEniCSx to compute the thermal stress between silicon and copper, and trained a model (XGBoost) on the 79 runs to predict the wall temperature.</p>
+    </div>
+    <div>
+      <h3>Results</h3>
+      <p>A single channel was not enough to remove this heat with a laminar flow, and making it thinner only made it hotter, because less water gets through. The design I kept has 112 parallel channels of 50&nbsp;µm (Re = 571), with a wall at 62.2&nbsp;°C. The computed Nusselt number is 7.6% below theory (4.03 against 4.36), and the silicon keeps a safety factor of 6.4 (47&nbsp;MPa at most). XGBoost predicts the wall temperature in under 1&nbsp;ms, with a score that is probably optimistic (R² = 0.98 on a regular grid of runs).</p>
+    </div>
+  </div>
+</article>
+
+</main>
+
+<footer>
+  <a href="mailto:usmanabid@hotmail.fr">usmanabid@hotmail.fr</a>
+  <a href="https://www.linkedin.com/in/usman-a-6823aa1a4">LinkedIn</a>
+  <span>Last updated: December 2026</span>
+</footer>
+
+</body>
+</html>

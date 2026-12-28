@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab work : ABID Usman</title>
+<meta name="description" content="Lab work from my mechanical engineering courses: a contact study, modal analysis, thermomechanics and topology optimization in Abaqus.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="labs.html" aria-current="page">Lab work</a>
+    <a href="cv.pdf">CV (PDF)</a>
+  </nav>
+  <p class="nom">ABID Usman</p>
+  <p class="role">Mechanical engineering student, Polytech Orléans</p>
+</header>
+
+<main>
+<h1>Lab work</h1>
+<p>Practical work from my engineering courses, with the software used for each study.</p>
+
+<article id="contact-study">
+  <h2>Cylinder Contact Study in Abaqus</h2>
+  <p class="date">Autumn 2026, individual lab project, Abaqus</p>
+
+  <figure>
+    <img src="CONTACT_PRESSURE.png" width="1800" height="870" alt="Contact pressure across the contact area. Hertz theory peaks at 352 MPa and the fine mesh at 349 MPa. The coarse mesh finds the same peak but is less accurate on the sides.">
+    <figcaption>Contact pressure under a cylinder pressed onto a rigid floor. The fine mesh follows Hertz theory and finds the peak within 1%.</figcaption>
+  </figure>
+
+  <div class="deux">
+    <div>
+      <h3>Task</h3>
+      <p>Model a cylinder (radius 20&nbsp;mm, E = 10,000&nbsp;MPa) pressed down by 0.2&nbsp;mm onto a rigid floor, and find out which settings really change the result. I built a 2D plane strain model and compared two meshes (0.635 and 0.317&nbsp;mm) with Hertz theory. I then pushed the cylinder sideways by 0.01, 0.1 and 1&nbsp;mm, varied the contact stiffness from ×0.01 to ×10, and compared finite and small sliding.</p>
+    </div>
+    <div>
+      <h3>Difficulties</h3>
+      <p>The contact is only about 2.6&nbsp;mm wide under a cylinder 40&nbsp;mm across, so the coarse mesh puts just four elements in it. A wrong setting also gives no warning: with a contact stiffness 100 times too low, the calculation still converges, but the cylinder sinks into the floor and the peak pressure comes out 47% too low. To see what each setting does, I changed them one at a time, always from the same reference case.</p>
+    </div>
+    <div>
+      <h3>What I learned</h3>
+      <p>A converged result is not always a correct one: it needs a check against theory. Here the peak pressure is 349&nbsp;MPa, against 352&nbsp;MPa in Hertz theory. The two meshes find the same peak, but only the fine one follows the theory on the sides of the contact, so one value is not enough to judge a mesh. Finite and small sliding give almost the same pressure, but not the same slip once the displacement gets large.</p>
+    </div>
+    <div>
+      <h3>How I would apply it</h3>
+      <p>On a bearing, a wheel or a gear, I would first set the mesh and the contact stiffness on a simple case with a known solution, and only then move to the real part. I follow the same rule with my <a href="projects.html#PMP">pocket music player</a>: the next step is to compare the calculated deflection with a test on the printed part.</p>
+    </div>
+  </div>
+</article>
+
+<article id="abaqus">
+  <h2>Other studies in Abaqus</h2>
+
+  <div class="deux">
+    <div>
+      <h3>Punch into foam</h3>
+      <p>Contact with very large deformation. The mesh is adapted during the run (ALE), so that the elements do not get too distorted.</p>
+    </div>
+    <div>
+      <h3>Bridge</h3>
+      <p>Modal analysis: the natural frequencies of the structure, and the shape it takes for each of them.</p>
+    </div>
+    <div>
+      <h3>Steel ladle</h3>
+      <p>Thermomechanics: the temperature in the ladle, and the stresses that this temperature creates.</p>
+    </div>
+    <div>
+      <h3>Pylon</h3>
+      <p>Topology optimization: where to keep material, and where to remove it, for a given load.</p>
+    </div>
+  </div>
+</article>
+
+</main>
+
+<footer>
+  <a href="mailto:usmanabid@hotmail.fr">usmanabid@hotmail.fr</a>
+  <a href="https://www.linkedin.com/in/usman-a-6823aa1a4">LinkedIn</a>
+  <span>Last updated: December 2026</span>
+</footer>
+
+</body>
+</html>
